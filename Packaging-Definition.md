@@ -15,4 +15,3 @@
 * com.github.andyshao.proxy support for unity dynamic proxy simplify package
 * com.github.andyshao.run support a kind of running support for java class initial sequence computing tools
 * com.github.andyshao.system - A series of GearXX.jar command support tools
-* com.github.andyshao.util - A series of tools class 
