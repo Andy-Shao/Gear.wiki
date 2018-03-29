@@ -6,22 +6,24 @@ The method list:
 * lockInterruptibly()
 * tryLock()
 ## unlock()
-The full method definition 
+The full method definition is:
 ```java
 void unlock();
 ```
 ## lock()
-The full method definition
+The full method definition is:
 ```java
 void lock();
 void lock(ExpireMod mode, int times);
 ```
 ## lockInterruptibly()
+The full method definition is:
 ```java
 void lockInterruptibly() throws InterruptedException;
 void lockInterruptibily() throws InterruptedException;
 ```
 ## tryLock()
+The full method definition is:
 ```java
 boolean tryLock();
 boolean tryLock(ExpireMode mode, int time);
