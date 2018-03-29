@@ -1,1 +1,1 @@
-[Download](http://mvnrepository.com/artifact/com.github.Andy-Shao/Gear)
+[Download](http://mvnrepository.com/artifact/com.github.Andy-Shao/Gear) - email: hj13035952619@126.com - phone: 13629439483
