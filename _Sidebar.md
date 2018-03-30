@@ -5,3 +5,6 @@
 ## Lock
 * [Distribution lock](https://github.com/Andy-Shao/Gear/wiki/distribution-lock)
 * [Repeat check](https://github.com/Andy-Shao/Gear/wiki/repeat-check)
+
+## Distribution
+* [Master elect](https://github.com/Andy-Shao/Gear/wiki/Master-elect)
