@@ -4,3 +4,4 @@
 
 ## Lock
 * [Distribution Lock](https://github.com/Andy-Shao/Gear/wiki/distribution-lock)
+* [Repeat check](https://github.com/Andy-Shao/Gear/wiki/repeat-check)
