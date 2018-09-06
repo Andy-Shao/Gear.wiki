@@ -1,5 +1,5 @@
 # Why ?
-The Generic type class is a kind of common java class type. e.g. java.util.List<T>
+The Generic type class is a kind of common java class type. e.g. java.util.List&lt;T&gt;
 Java language remove the Generic informations in the system. But for all of *.class files there are signature table which store Generic type infos. So we can use it & try to analysis some of information from it.
 
 # Core Design
@@ -23,7 +23,7 @@ public class GenericNode implements Serializable{
     private String typeVariable;
 }
 ```
-For a basic java.util.ArrayList<String> class which will build a GenericNode Object -> node which is the definition:
+For a basic java.util.ArrayList&lt;String&gt; class which will build a GenericNode Object -> node which is the definition:
 ```java
 GenericNode node = new GenericNode();
 node.setParent(null);
