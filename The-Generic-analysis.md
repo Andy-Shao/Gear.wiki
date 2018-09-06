@@ -37,6 +37,22 @@ child.setParent(node);
 child.setDeclareType(String.class);
 child.setComponentType(new ArrayList<>());
 ```
+# How to use it?
+## a Generic class
+```java
+public class YourClass {
+    public Map<String, Object> yourMethod(){
+        return null;
+    }
+}
+```
+## code demo
+```java
+Method method = MethodOperation.getDeclareMethod(YourClass.class, "yourMethod");
+GenericNode node = MethodOperation.getReturnTypeInfo(method);
+```
+For codes example Let us see how to use it.
+
 # Others
 * MethodOperation#getReturnTypeInfo
 * MethodOperation#getParameterTypesInfo
