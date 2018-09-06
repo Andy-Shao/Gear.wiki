@@ -37,4 +37,7 @@ child.setParent(node);
 child.setDeclareType(String.class);
 child.setComponentType(new ArrayList<>());
 ```
-
+# Others
+* MethodOperation#getReturnTypeInfo
+* MethodOperation#getParameterTypesInfo
+* FieldOperation#getFieldTypeInfo
