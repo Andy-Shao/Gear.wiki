@@ -23,4 +23,18 @@ public class GenericNode implements Serializable{
     private String typeVariable;
 }
 ```
+For a basic java.util.ArrayList<String> class which will build a GenericNode Object which look like that:
+```json
+{
+  "componentType":{
+    "componentType":null,
+    "declareType":java.lang.String,
+    "isGeneric":false,
+    "parent": your parent
+  },
+  "declareType":java.util.ArrayList,
+  "isGeneric":true,
+  "parent":null
+}
+```
 
