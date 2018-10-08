@@ -1,1 +1,27 @@
 # Spring MVC Demo
+For exception processor is a huge problem in Spring MVC. No one want to the original exception processor. The key reason is that the customer want to the self-definition response body in the HTTP message. But the Spring only supply the default error processor which cannot modify it.
+
+# Spring MVC Default JSON Error Filter
+```java
+@Aspect
+@Component
+public class BasicErrorControllerAop {
+  @Pointcut("execution(* org.springframework.boot.autoconfigure.web.BasicErrorController.*(..))")
+  public void processClass(){}
+
+  @Pointcut("execution(public org.springframework.http.ResponseEntity error(javax.servlet.http.HttpServletRequest)")
+  public void processMethod(){}
+
+  @Around("processClass() && processMethod()")
+  public ResponseEntity<Result<?>> doBasicProfiling(ProceedingJoinPoint pjp) throws Throwable {
+    try {
+      ResponseEntity<Map<String, Object>> ret = (ResponseEntity<Map<String, Object>>)pjp.proceed(pjp.getArgs());
+      var statusCode = ret.getStatusCode();
+      String reasonPhrase = ret.getBody("message") == null ? statusCode.getReasonPhrase() : ret.getBody("message");
+      return new ResponseEntity<Result<?>>(Result.error(String.valueOf(statusCode.value()), reasonPhrase), statusCode);
+    } catch (Exception ex) {
+      throw new ResultException(Result.error("500", "Unknown Error"));
+    }
+  }
+}
+```
