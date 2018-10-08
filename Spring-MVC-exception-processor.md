@@ -25,3 +25,30 @@ public class BasicErrorControllerAop {
   }
 }
 ```
+
+# Self-definition Exception handle
+```java
+@ControllerAdvice(annotation = {Controller.class, RestController.class})
+public class ExceptionAdvice {
+  @ExceptionHandler(ResultException.class)
+  @ResponseBody
+  ResponseEntity<Result<?>> handleControllerException(ResultException ex) {
+    var status = getStatus(ex);
+    return new ResponseEntity<>(ex.getResult(), status);
+  }
+
+  private HttpStatus getStatus(ResultException ex) {
+    return getStatus(ex.getResult().getCode());
+  }
+
+  private HttpStatus getStatus(String codeStr) {
+    try {
+      Integer code = Integer.valueOf(codeStr);
+      if(code == 200) return HttpStatus.OK;
+      return HttpStatus.valueOf(code);
+    } catch (IllegalArgumentException e) {
+      return HttpStatus.INTERNAL_SERVER_ERROR;
+    }
+  }
+}
+```
