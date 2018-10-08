@@ -20,4 +20,16 @@ public @interface NotBlankCanNull {
     NotBlankCanNull[] value();
   }
 }
+
+public class NotBlankCanNullValidator implements ConstraintValidator<NotBlankCanNull, String> {
+  @Override
+  public void initialize(NotBlankCanNull constraintAnnotation) {}
+
+  @Override
+  public boolean isValid(String value, ConstraintValidatorContext context) {
+    if(value == null) return true;
+    if(!value.trim().isEmpty()) return true;
+    return false;
+  }
+}
 ```
