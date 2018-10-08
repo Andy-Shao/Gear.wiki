@@ -4,6 +4,7 @@ Do it with Spring is great choice.
 For this running after which can analysis a graph sequence running running process. 
 
 # Configure with Spring
+## Spring Configuration
 ```java
 @Configuration
 public class StartReadyEventListener implements ApplicationListener<ApplicationReadyEvent> {
@@ -28,5 +29,15 @@ public class StartReadyEventListener implements ApplicationListener<ApplicationR
       }
     });
   }
+}
+```
+## After started bean
+```java
+@Component
+@AfterStartedOpsBean
+public class YourBean {
+
+  @AfterStartedMethod
+  public void init(){}
 }
 ```
