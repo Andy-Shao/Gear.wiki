@@ -52,3 +52,30 @@ public class ExceptionAdvice {
   }
 }
 ```
+
+# Others
+```java
+@Aspect
+@Component
+@Order(Integer.MAX_VALUE)
+public class ControllerExceptionHandler {
+  @Pointcut("execution(* org.example.controller..*(..)")
+  public void controllerMethod() {}
+
+  @Pointcut("execution(public * *(..)")
+  public void publicMethod() {}
+
+  @Pointcut("@annotation(org.springframework.web.bind.annotation.RequestMapping) || @annotation(org.springframework.web.bind.annotation.PostMapping) || @annotation(org.springframework.web.bind.annotation.GetMapping)")
+  public void requestMappingPoint() {}
+
+  @Around("controllerMethod() && publicMethod() && requestMappingPoint()")
+  public Object doBasicProfiles(ProceedingJoinPoint pjp) throws Throwable {
+    Method method = ((MethodSignature)pjp.getSignature()).getMethod();
+    try {
+      final Object[] args = pjp.getArgs();
+    } catch(ResultException e) {
+    } catch(Exception e) {
+    }
+  }
+}
+```
