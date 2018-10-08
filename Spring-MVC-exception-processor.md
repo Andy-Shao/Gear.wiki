@@ -73,8 +73,28 @@ public class ControllerExceptionHandler {
     Method method = ((MethodSignature)pjp.getSignature()).getMethod();
     try {
       final Object[] args = pjp.getArgs();
+      for(Object arg : args){
+        if(arg == null) continue;
+        if(arg instanceof BindingResult) {
+          BindingResult br = (BindingResult) arg;
+          if(br.hasError()) {
+            List<ObjectError> errors = br.getAllError();
+            if(errors != null) throw new ResultException(Result.error("400", errors.stream()
+              .<String>map(it -> it.getDefaultMessage())
+              .collect(Collectors.<String>toList())
+              .toString()));
+          }
+        }
+      }
+      Object retObj = pjp.process(args);
+      if(retObj instanceof Result) {
+        Result<?> result = (Result<?>) retObj;
+        if(!result.isSuccess()) throw new ResultException(result);
+      }
     } catch(ResultException e) {
+      throw e;
     } catch(Exception e) {
+      throw new ResultException(Result.error("500", "Internet server error"));
     }
   }
 }
